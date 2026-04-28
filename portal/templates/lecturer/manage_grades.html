@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Manage Grades{% endblock %}
+{% block content %}
+<div class="row g-4">
+    <div class="col-lg-3">{% include 'partials/lecturer_nav.html' %}</div>
+    <div class="col-lg-9">
+        <div class="card dashboard-card p-4">
+            <h3>Manage Grades</h3>
+            <table class="table">
+                <thead><tr><th>Student</th><th>Course</th><th>Current Score</th><th>Action</th></tr></thead>
+                <tbody>
+                    {% for enrollment in enrollments %}
+                    <tr>
+                        <td>{{ enrollment.student.user.get_full_name|default:enrollment.student.user.email }}</td>
+                        <td>{{ enrollment.course.code }}</td>
+                        <td>{% if enrollment.grade %}{{ enrollment.grade.value }} ({{ enrollment.grade.remark }}){% else %}Not graded{% endif %}</td>
+                        <td><a href="{% url 'update_grade' enrollment.id %}" class="btn btn-sm btn-outline-primary">Edit</a></td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="4">No enrollments found.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

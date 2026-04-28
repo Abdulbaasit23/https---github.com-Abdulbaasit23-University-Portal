@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}Grades{% endblock %}
+{% block content %}
+<div class="row g-4">
+    <div class="col-lg-3">{% include 'partials/student_nav.html' %}</div>
+    <div class="col-lg-9">
+        <div class="card dashboard-card p-4">
+            <h3>Grades</h3>
+            <table class="table">
+                <thead><tr><th>Course</th><th>Score</th><th>Remark</th></tr></thead>
+                <tbody>
+                    {% for enrollment in enrollments %}
+                    <tr>
+                        <td>{{ enrollment.course.code }} - {{ enrollment.course.title }}</td>
+                        <td>{% if enrollment.grade %}{{ enrollment.grade.value }}{% else %}Pending{% endif %}</td>
+                        <td>{% if enrollment.grade %}{{ enrollment.grade.remark }}{% else %}-{% endif %}</td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="3">No grades found.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

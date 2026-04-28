@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Welcome | University Portal{% endblock %}
+{% block content %}
+<div class="row align-items-center min-vh-75">
+    <div class="col-lg-7">
+        <h1 class="display-5 fw-bold">Centralized University Portal</h1>
+        <p class="lead">A unified web application for students, lecturers, and university administrators.</p>
+        <ul>
+            <li>Course registration</li>
+            <li>Grades and timetable access</li>
+            <li>Announcements and materials</li>
+            <li>Role-based dashboards</li>
+        </ul>
+        <a href="{% url 'login' %}" class="btn btn-primary btn-lg">Get Started</a>
+    </div>
+    <div class="col-lg-5">
+        <div class="card dashboard-card p-4">
+            <h4>Included roles</h4>
+            <p><strong>Student:</strong> Register courses, view grades, access materials.</p>
+            <p><strong>Lecturer:</strong> Upload files, post announcements, manage grades.</p>
+            <p><strong>Administrator:</strong> Monitor users, courses, and reports.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

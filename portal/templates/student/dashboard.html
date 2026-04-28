@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}Student Dashboard{% endblock %}
+{% block content %}
+<div class="row g-4">
+    <div class="col-lg-3">{% include 'partials/student_nav.html' %}</div>
+    <div class="col-lg-9">
+        <h2 class="mb-3">Welcome, {{ request.user.first_name|default:request.user.username }}</h2>
+        <div class="row g-3 mb-4">
+            <div class="col-md-4"><div class="card dashboard-card p-3"><h5>Total Courses</h5><p class="display-6">{{ total_courses }}</p></div></div>
+            <div class="col-md-4"><div class="card dashboard-card p-3"><h5>Available Materials</h5><p class="display-6">{{ materials_count }}</p></div></div>
+            <div class="col-md-4"><div class="card dashboard-card p-3"><h5>Program</h5><p class="fs-5">{{ student.program }}</p></div></div>
+        </div>
+        <div class="card dashboard-card p-3 mb-4">
+            <h4>Current Courses</h4>
+            <table class="table">
+                <thead><tr><th>Code</th><th>Title</th><th>Semester</th></tr></thead>
+                <tbody>
+                    {% for enrollment in enrollments %}
+                    <tr><td>{{ enrollment.course.code }}</td><td>{{ enrollment.course.title }}</td><td>{{ enrollment.semester }}</td></tr>
+                    {% empty %}
+                    <tr><td colspan="3">No course registrations yet.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <div class="card dashboard-card p-3">
+            <h4>Recent Announcements</h4>
+            {% for item in announcements %}
+                <div class="border-bottom py-2">
+                    <strong>{{ item.title }}</strong><br>
+                    <small class="text-muted">{{ item.course.code }} • {{ item.created_at|date:'M d, Y H:i' }}</small>
+                    <p class="mb-0">{{ item.message }}</p>
+                </div>
+            {% empty %}
+                <p>No recent announcements.</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

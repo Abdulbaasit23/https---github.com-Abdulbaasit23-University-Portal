@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<div class="row g-4">
+    <div class="col-lg-3">{% include 'partials/admin_nav.html' %}</div>
+    <div class="col-lg-9">
+        <h2 class="mb-3">Administrator Dashboard</h2>
+        <div class="row g-3">
+            <div class="col-md-4"><div class="card dashboard-card p-3"><h5>Total Users</h5><p class="display-6">{{ users_count }}</p></div></div>
+            <div class="col-md-4"><div class="card dashboard-card p-3"><h5>Students</h5><p class="display-6">{{ students_count }}</p></div></div>
+            <div class="col-md-4"><div class="card dashboard-card p-3"><h5>Lecturers</h5><p class="display-6">{{ lecturers_count }}</p></div></div>
+            <div class="col-md-6"><div class="card dashboard-card p-3"><h5>Courses</h5><p class="display-6">{{ courses_count }}</p></div></div>
+            <div class="col-md-6"><div class="card dashboard-card p-3"><h5>Enrollments</h5><p class="display-6">{{ enrollments_count }}</p></div></div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}Lecturer Dashboard{% endblock %}
+{% block content %}
+<div class="row g-4">
+    <div class="col-lg-3">{% include 'partials/lecturer_nav.html' %}</div>
+    <div class="col-lg-9">
+        <h2 class="mb-3">Lecturer Dashboard</h2>
+        <div class="card dashboard-card p-3 mb-4">
+            <h4>Assigned Courses</h4>
+            <table class="table">
+                <thead><tr><th>Code</th><th>Title</th><th>Capacity</th></tr></thead>
+                <tbody>
+                    {% for course in courses %}
+                    <tr><td>{{ course.code }}</td><td>{{ course.title }}</td><td>{{ course.capacity }}</td></tr>
+                    {% empty %}
+                    <tr><td colspan="3">No assigned courses.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <div class="row g-3">
+            <div class="col-md-6">
+                <div class="card dashboard-card p-3">
+                    <h4>Recent Announcements</h4>
+                    {% for item in announcements %}<p><strong>{{ item.title }}</strong><br>{{ item.message|truncatechars:80 }}</p>{% empty %}<p>No announcements yet.</p>{% endfor %}
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card dashboard-card p-3">
+                    <h4>Recent Materials</h4>
+                    {% for item in materials %}<p><strong>{{ item.course.code }}</strong>: {{ item.title }}</p>{% empty %}<p>No materials uploaded yet.</p>{% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Courses{% endblock %}
+{% block content %}
+<div class="row g-4">
+    <div class="col-lg-3">{% include 'partials/admin_nav.html' %}</div>
+    <div class="col-lg-9">
+        <div class="card dashboard-card p-4">
+            <h3>Courses</h3>
+            <table class="table">
+                <thead><tr><th>Code</th><th>Title</th><th>Lecturer</th><th>Capacity</th></tr></thead>
+                <tbody>
+                    {% for item in courses %}
+                    <tr><td>{{ item.code }}</td><td>{{ item.title }}</td><td>{% if item.lecturer %}{{ item.lecturer.user.get_full_name|default:item.lecturer.user.email }}{% else %}Unassigned{% endif %}</td><td>{{ item.capacity }}</td></tr>
+                    {% empty %}
+                    <tr><td colspan="4">No courses found.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Update Grade{% endblock %}
+{% block content %}
+<div class="row g-4">
+    <div class="col-lg-3">{% include 'partials/lecturer_nav.html' %}</div>
+    <div class="col-lg-9">
+        <div class="card dashboard-card p-4">
+            <h3>Update Grade</h3>
+            <p><strong>Student:</strong> {{ enrollment.student.user.get_full_name|default:enrollment.student.user.email }}</p>
+            <p><strong>Course:</strong> {{ enrollment.course.code }} - {{ enrollment.course.title }}</p>
+            <form method="post">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button class="btn btn-primary">Save Grade</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

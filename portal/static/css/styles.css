@@ -1,0 +1,17 @@
+body {
+    background: #f5f7fb;
+}
+.navbar-brand {
+    font-weight: 700;
+}
+.dashboard-card {
+    border: none;
+    border-radius: 1rem;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+.sidebar-card {
+    border-radius: 1rem;
+}
+.table thead th {
+    white-space: nowrap;
+}

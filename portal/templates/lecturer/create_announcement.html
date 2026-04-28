@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Create Announcement{% endblock %}
+{% block content %}
+<div class="row g-4">
+    <div class="col-lg-3">{% include 'partials/lecturer_nav.html' %}</div>
+    <div class="col-lg-9">
+        <div class="card dashboard-card p-4">
+            <h3>Create Announcement</h3>
+            <form method="post">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button class="btn btn-primary">Post Announcement</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

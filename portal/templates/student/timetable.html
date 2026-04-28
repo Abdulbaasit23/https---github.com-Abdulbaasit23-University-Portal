@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Timetable{% endblock %}
+{% block content %}
+<div class="row g-4">
+    <div class="col-lg-3">{% include 'partials/student_nav.html' %}</div>
+    <div class="col-lg-9">
+        <div class="card dashboard-card p-4">
+            <h3>Timetable</h3>
+            <table class="table">
+                <thead><tr><th>Day</th><th>Course</th><th>Time</th><th>Venue</th></tr></thead>
+                <tbody>
+                    {% for item in timetable %}
+                    <tr><td>{{ item.weekday }}</td><td>{{ item.course.code }} - {{ item.course.title }}</td><td>{{ item.start_time }} - {{ item.end_time }}</td><td>{{ item.venue }}</td></tr>
+                    {% empty %}
+                    <tr><td colspan="4">No timetable entries available.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
